@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajat Sharma | Data Engineer and ETL Developer</title>
+<meta name="description" content="Rajat Sharma: Data Engineer, ETL Developer and data enthusiast working with DataStage, Snowflake, PySpark and Airflow.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b1d;--card:rgba(255,255,255,.055);--ink:#eef2ff;--mute:#a9b4d6;--line:rgba(255,255,255,.13);--blue:#56d4ff;--vio:#9b7bff;--pink:#ff6fb5;--on:#070b1d}
+:root.light{color-scheme:light;--bg:#f3f5ff;--card:rgba(255,255,255,.75);--ink:#121838;--mute:#4d577d;--line:rgba(30,40,100,.15);--blue:#0a66c2;--vio:#6a45e0;--pink:#c2367f;--on:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(40% 40% at 20% 20%,#9b7bff55,transparent),radial-gradient(35% 35% at 80% 30%,#56d4ff44,transparent),radial-gradient(40% 40% at 60% 85%,#ff6fb533,transparent);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,4%) scale(1.1)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+a{color:var(--blue);font-weight:500}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{position:sticky;top:12px;z-index:5;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;width:fit-content;max-width:100%;margin:12px auto 0;padding:10px 22px;border:1px solid var(--line);border-radius:99px;background:var(--card);backdrop-filter:blur(16px)}
+nav a,nav button{text-decoration:none;color:var(--ink);background:none;border:0;font:500 .95rem "IBM Plex Sans",sans-serif;cursor:pointer}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(3.4rem,11vw,7.5rem);line-height:.95;letter-spacing:-.045em;padding-bottom:.08em;background:linear-gradient(100deg,var(--blue),var(--vio),var(--pink),var(--blue));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;margin-bottom:24px}
+h3{font-size:1.25rem;margin-bottom:6px}
+header{padding:80px 0 48px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero>*{min-width:0}
+header p{color:var(--mute);font-size:1.15rem;margin:16px 0 28px}
+.btn{display:inline-block;padding:12px 24px;border:1px solid var(--line);border-radius:99px;text-decoration:none;margin:0 10px 10px 0;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(90deg,var(--blue),var(--vio));color:var(--on);border:0}
+.term,.node,.box,.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px)}
+.term{padding:20px;font:.85rem/1.8 ui-monospace,monospace;min-height:260px;white-space:pre-wrap;box-shadow:0 30px 80px -30px var(--vio)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{padding:18px}
+.stat b{display:block;font:800 2.4rem "Bricolage Grotesque",sans-serif;color:var(--blue)}
+.stat span{color:var(--mute);font-size:.92rem}
+.flow{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;margin-top:24px}
+.node{padding:20px}
+.node p{margin:0;font-size:.95rem}
+.pipe{align-self:center;height:3px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 14px);animation:run .8s linear infinite}
+@keyframes run{to{background-position:14px 0}}
+section{padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{padding:24px;position:relative;transition:transform .25s,opacity .25s,border-color .25s}
+.box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px at var(--x,50%) var(--y,50%),#9b7bff33,transparent 70%)}
+.box:hover{transform:translateY(-6px);border-color:var(--vio)}
+.box:hover::after{opacity:1}
+.box p,.layer>p,#count,ul{color:var(--mute)}
+.box small{display:block;margin-top:14px;font-weight:600}
+.box small a{position:relative;z-index:1}
+.box.off{opacity:.25}
+.box.hit{border-color:var(--blue);box-shadow:0 0 30px -8px var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools button{font:500 .95rem "IBM Plex Sans",sans-serif;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:linear-gradient(90deg,var(--blue),var(--vio));color:var(--on);border-color:transparent}
+#count{margin-bottom:28px}
+.layer{margin-bottom:44px}
+.layer>h3{font-size:1.5rem;color:var(--c)}
+.layer>p{margin-bottom:16px}
+.gold{--c:#e0a100}.silver{--c:#8c9db5}.bronze{--c:#c67a43}
+.layer .box{border-top:3px solid var(--c)}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+footer{padding:64px 0;text-align:center}
+@media (max-width:760px){.hero,.flow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.pipe{width:3px;height:30px;justify-self:center;background:var(--pink);animation:none}nav{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button type="button" id="theme">Light mode</button></nav>
+<header>
+  <div class="hero"><div>
+  <h1>Rajat Sharma</h1>
+  <p>I build and migrate data pipelines, from IBM DataStage to Snowflake and the modern data stack. Senior engineer at Tata Consultancy Services, based in Noida.</p>
+  <a class="btn main" href="https://github.com/Rajatsharma67">View my GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/rajatsharma762682">Connect on LinkedIn</a>
+  </div>
+<pre class="term" id="term" aria-label="Profile shown as a SQL query result"></pre></div>
+  <div class="stats"><div class="stat"><b data-n="5">5</b><span>years at TCS</span></div><div class="stat"><b data-n="14">14</b><span>projects featured</span></div><div class="stat"><b data-n="5">5</b><span>certifications</span></div><div class="stat"><b data-n="25">25</b><span>incidents resolved monthly, or more</span></div></div>
+  <div class="flow">
+    <div class="node"><h3>ETL Developer</h3><p>DataStage jobs, CDC, partitioning and SCD Type 2 logic.</p></div>
+    <div class="pipe" aria-hidden="true"></div>
+    <div class="node"><h3>Data Engineer</h3><p>Snowflake, PySpark, Airflow and AWS pipelines.</p></div>
+    <div class="pipe" aria-hidden="true"></div>
+    <div class="node"><h3>Data Enthusiast</h3><p>Side projects in analytics and GenAI-powered data tooling.</p></div>
+  </div>
+</header>
+
+<main>
+<section id="projects">
+<h2>Trace a tool through my work</h2>
+<div class="tools" role="group" aria-label="Filter projects by tool"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Snowflake</button><button type="button" aria-pressed="false">dbt</button><button type="button" aria-pressed="false">dlt</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">AWS</button><button type="button" aria-pressed="false">Airflow</button><button type="button" aria-pressed="false">DataStage</button><button type="button" aria-pressed="false">Databricks</button></div>
+<p id="count" aria-live="polite"></p>
+<div class="layer gold"><h3>Gold: data engineering</h3><p>Pipelines, models and data tooling.</p><div class="grid">
+<article class="box" data-t="AWS,dlt,dbt,Snowflake,Python"><h3>Walmart retail pipeline</h3><p>Retail sales data staged in S3, loaded with dlt and modelled in Snowflake with dbt, in a medallion design.</p><small>AWS, dlt, dbt, Snowflake, Python</small><small><a href="https://github.com/Rajatsharma67/WALMART-Data-Engineering-End-To-End-Project">View code</a></small></article>
+<article class="box" data-t="DuckDB,Power BI"><h3>Olist e-commerce pipeline</h3><p>Raw Brazilian e-commerce CSVs turned into a DuckDB star schema, a gold wide table and Power BI reports.</p><small>DuckDB, Power BI</small><small><a href="https://github.com/Rajatsharma67/Olist_E-commerce_Data_Engineering_End_to_End_Project">View code</a></small></article>
+<article class="box" data-t="dlt,dbt,PostgreSQL,Python"><h3>Amazon Prime ELT</h3><p>Data moved from SQLite into PostgreSQL with dlt, then transformed and modelled with dbt.</p><small>dlt, dbt, PostgreSQL, Python</small><small><a href="https://github.com/Rajatsharma67/Amazon-Prime-DE-DBT-DLT-Project">View code</a></small></article>
+<article class="box" data-t="Snowflake,dbt"><h3>Manufacturing analytics</h3><p>Production, inventory and machine efficiency models with incremental facts and SCD snapshots.</p><small>Snowflake, dbt</small><small><a href="https://github.com/Rajatsharma67/snowflake-manufacturing-dbt-project">View code</a></small></article>
+<article class="box" data-t="Databricks,dbt"><h3>dbt on Databricks</h3><p>A dbt project on Databricks with models, snapshots, seeds and tests.</p><small>Databricks, dbt</small><small><a href="https://github.com/Rajatsharma67/dbt_databricks_DE_Project">View code</a></small></article>
+<article class="box" data-t="Airflow,AWS,GenAI"><h3>ARIA</h3><p>Airflow Runtime Intelligence Agent: GenAI-powered DAG monitoring on AWS MWAA.</p><small>Airflow, AWS, GenAI</small></article>
+<article class="box" data-t="DataStage,dlt,dbt,Snowflake"><h3>DataStage to dlt + dbt converter</h3><p>Converts DataStage XML into dlt and dbt code for Snowflake, with a React interface. Built at TCS.</p><small>DataStage, dlt, dbt, Snowflake</small></article></div></div>
+<div class="layer silver"><h3>Silver: analysis</h3><p>Exploring and explaining datasets.</p><div class="grid">
+<article class="box" data-t="Python,SQL"><h3>Netflix titles</h3><p>Python extraction and SQL analysis of the Netflix titles dataset.</p><small>Python, SQL</small><small><a href="https://github.com/Rajatsharma67/Netflix-Data-Engineering-Project">View code</a></small></article>
+<article class="box" data-t="Python"><h3>COVID-19 vaccination in India</h3><p>Visual analysis of vaccination data from the Co-WIN portal.</p><small>Python</small><small><a href="https://github.com/Rajatsharma67/Vaccination_data_analysis_India">View code</a></small></article>
+<article class="box" data-t="Python,ML"><h3>Titanic survival model</h3><p>Explores which passenger features best predict survival.</p><small>Python, ML</small><small><a href="https://github.com/Rajatsharma67/titanic_survival_ML">View code</a></small></article></div></div>
+<div class="layer bronze"><h3>Bronze: where I started</h3><p>Earlier application builds.</p><div class="grid">
+<article class="box" data-t="Python"><h3>removeImgbg</h3><p>A Streamlit tool that removes image backgrounds.</p><small>Python</small><small><a href="https://github.com/Rajatsharma67/removeImgbg">View code</a></small></article>
+<article class="box" data-t="Python"><h3>Spamifier</h3><p>A spam detection desktop app built with PyQt.</p><small>Python</small><small><a href="https://github.com/Rajatsharma67/Spamifier">View code</a></small></article>
+<article class="box" data-t=""><h3>Bahikhata</h3><p>Invoice generator and inventory manager for shops and businesses.</p><small><a href="https://github.com/Rajatsharma67/Bahikhata">View code</a></small></article>
+<article class="box" data-t=""><h3>Gurukul CMS</h3><p>A college website for student lists, study material and syllabus.</p><small><a href="https://github.com/Rajatsharma67/Gurukul_CMS">View code</a></small></article></div></div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <h3>Tata Consultancy Services, April 2021 to present</h3>
+  <ul>
+    <li>Migrate ETL workloads from IBM DataStage to Snowflake.</li>
+    <li>Maintain Python and AWS pipelines and write SQL stored procedures.</li>
+    <li>Added retry handling for throttling exceptions, plus CloudWatch monitoring and alerting.</li>
+    <li>Resolve 25+ incidents a month and use GenAI to assist ETL development.</li>
+    <li>Recognised with Star of the Month awards.</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Skills and certifications</h2>
+  <div class="grid">
+    <div class="box"><h3>ETL and warehousing</h3><p>IBM DataStage, Snowflake, dbt, dlt, SQL</p></div>
+    <div class="box"><h3>Engineering and cloud</h3><p>Python, PySpark, Apache Airflow (MWAA), AWS Glue, Lambda</p></div>
+    <div class="box"><h3>Reporting</h3><p>Power BI, IBM Cognos</p></div>
+    <div class="box"><h3>Certifications</h3><ul><li>AWS Data Engineer Associate</li><li>SnowPro Core</li><li>Databricks Data Engineer Associate</li><li>Databricks Data Analyst Associate</li><li>GitHub Copilot</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Let’s talk data</h2>
+  <p><a href="https://www.linkedin.com/in/rajatsharma762682">Message me on LinkedIn</a> or <a href="https://github.com/Rajatsharma67">follow my work on GitHub</a>.</p>
+</footer>
+</div>
+<script>
+const btns=document.querySelectorAll('.tools button'),cards=document.querySelectorAll('[data-t]'),count=document.getElementById('count');
+function trace(tool){let n=0;
+cards.forEach(c=>{const hit=tool==='All'||c.dataset.t.split(',').includes(tool);if(hit)n++;c.classList.toggle('off',!hit);c.classList.toggle('hit',hit&&tool!=='All')});
+btns.forEach(b=>b.setAttribute('aria-pressed',b.textContent===tool));
+count.textContent=tool==='All'?n+' projects. Pick a tool to see where I have used it.':n+(n===1?' project uses ':' projects use ')+tool+'.';}
+btns.forEach(b=>b.onclick=()=>trace(b.textContent));trace('All');
+</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const txt="> SELECT * FROM engineers\n  WHERE name = 'Rajat';\n\nrole     Data Engineer / ETL Developer\ncompany  Tata Consultancy Services\ncity     Noida\nstack    DataStage, Snowflake, dbt,\n         PySpark, Airflow, AWS\nstatus   Building pipelines\n\n(1 row)";
+const term=document.getElementById('term');let i=calm?txt.length:0;
+(function type(){term.textContent=txt.slice(0,i)+'▌';if(i++<txt.length)setTimeout(type,22)})();
+document.querySelectorAll('.box').forEach(b=>b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')});
+const th=document.getElementById('theme');th.onclick=()=>{th.textContent=document.documentElement.classList.toggle('light')?'Dark mode':'Light mode'};
+const c=document.getElementById('bg'),g=c.getContext('2d');let W,H,d;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;d=Array.from({length:Math.min(70,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.7}))}
+function draw(){g.clearRect(0,0,W,H);d.forEach(p=>{p.x=(p.x+p.v)%W;g.fillStyle='rgba(120,160,255,.55)';g.fillRect(p.x,p.y,2,2);g.fillStyle='rgba(120,160,255,.18)';g.fillRect(p.x-p.v*40,p.y,p.v*40,1)});if(!calm)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+</script>
+</body>
+</html>
